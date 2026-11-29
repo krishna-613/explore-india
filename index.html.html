@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bharat History Explorer</title>
+<style>
+:root{--bg:#f5edda;--card:#fffaf0;--ink:#19213a;--mut:#5b6178;--gold:#9a6f17;--navy:#0f1b3d;--line:#dccfae;--sand:#ead9b3;--ok:#1f7a4d;--bad:#a23b2f;--hf:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--bf:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-t=dark]{--bg:#0b1124;--card:#131c38;--ink:#f1e8d2;--mut:#a7adc3;--gold:#e0b052;--navy:#060a18;--line:#2a3560;--sand:#1b2650;--ok:#5fcf97;--bad:#f08a7c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--bf)}
+a{color:inherit}h1,h2,h3{font-family:var(--hf);line-height:1.2;margin:0 0 .5em}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#f3e7c6;display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{font:700 1.2rem var(--hf);text-decoration:none;color:#e8c066}
+nav{display:flex;gap:4px;flex:1}nav a{padding:6px 11px;border-radius:6px;text-decoration:none;font-size:.95rem}nav a:hover,nav a.on{background:#ffffff1c}
+.sw{position:relative}.sw input{width:240px}
+input,select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.dd{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin-top:4px;overflow:hidden;box-shadow:0 8px 24px #0004}
+.dd a,.dd i{display:flex;justify-content:space-between;padding:8px 12px;text-decoration:none;font-style:normal}.dd a:hover{background:var(--sand)}.dd small{color:var(--mut)}
+header button{background:none;border:1px solid #ffffff44;color:#f3e7c6;border-radius:8px;padding:6px 10px;cursor:pointer}#mb{display:none}
+.hero{background:linear-gradient(#0f1b3dee,#0f1b3dcc),repeating-linear-gradient(45deg,#0f1b3d 0 14px,#16264f 14px 15px);color:#f6ecd2;padding:72px 20px 80px;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.8rem);max-width:15em;margin:0 auto .4em}.hero p{max-width:38em;margin:0 auto 1.4em;color:#d7cdb2}
+.hero .sw{max-width:520px;margin:0 auto}.hero .sw input{width:100%;padding:14px 18px;font-size:1.05rem;border-radius:999px;border:2px solid #e0b052}
+.hero .dd{text-align:left}.hero .btn{margin-top:18px}
+.w{max-width:1100px;margin:0 auto;padding:36px 20px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;background:#e0b052;color:#14182c;border:0;font:600 1rem var(--bf);text-decoration:none;cursor:pointer}
+.btn.o{background:none;border:1px solid var(--gold);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card h3{font-size:1.1rem;margin:10px 0 2px}.card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0}
+.card small,.meta{color:var(--mut);display:block}.card em{font-size:.85rem;color:var(--gold);font-style:normal}
+.gl{display:grid;place-items:center;width:46px;height:46px;border-radius:50% 50% 8px 8px;font:700 1.3rem var(--hf);color:#fff}
+.gl.prehistoric{background:#7a5a37}.gl.ancient{background:#8a5a14}.gl.medieval{background:#1f3a7a}.gl.modern{background:#7a2b3a}
+.sv{position:relative;z-index:2;float:right;background:none;border:1px solid var(--line);border-radius:6px;color:var(--ink);cursor:pointer;padding:2px 8px;font-size:.8rem}
+.sv.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.bar input{flex:1;min-width:180px}
+.fact{background:var(--navy);color:#f3e7c6;border-radius:14px;padding:22px 26px;border-left:6px solid #e0b052}.fact h2{color:#e8c066;font-size:1.2rem}.fact a{color:#e8c066}
+.note{background:var(--sand);border-left:4px solid var(--gold);padding:12px 16px;border-radius:6px;margin:16px 0}
+.tl{border-left:3px solid var(--gold);margin-left:8px;padding-left:22px}.tl a{display:block;position:relative;padding:0 0 20px;text-decoration:none}
+.tl a::before{content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{font-family:var(--hf);font-size:1.1rem}.tl span{color:var(--gold);font-size:.9rem;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.lead{color:var(--mut);max-width:44em}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--gold)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.st a{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none;display:flex;justify-content:space-between}.st a:hover{border-color:var(--gold)}
+footer{background:var(--navy);color:#cfc5a8;padding:30px 20px;font-size:.9rem}footer div{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}footer h3{color:#e8c066;font-size:1rem}
+#app>*{animation:in .25s ease}@keyframes in{from{opacity:0}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0b052;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:820px){#mb{display:block;margin-left:auto}nav{display:none;order:5;flex-basis:100%;flex-direction:column}header.open nav{display:flex}.sw{order:6;flex-basis:100%}.sw input{width:100%}}
+.mapw{display:grid;grid-template-columns:1fr 340px;gap:16px}.mp{position:relative;height:68vh;min-height:380px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mp svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.gr{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}.gt{fill:var(--mut)}
+.stp{fill:var(--sand);stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}.stp:hover{fill:#e0b05299}.stp.sel{fill:#e0b052}.stp.dead{cursor:default}
+.mk{cursor:pointer}.mk circle{fill:var(--navy);stroke:#e0b052;stroke-width:2;vector-effect:non-scaling-stroke}[data-t=dark] .mk circle{fill:#e0b052;stroke:#0b1124}.mk:hover circle{fill:var(--gold)}.mk.sel circle{fill:#a23b2f;stroke:#fff}.mk.dim{opacity:.35}
+.mn{fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}[data-t=dark] .mn{fill:#0b1124}
+.mc{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.mc button{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.tip{position:absolute;display:none;background:var(--navy);color:#f3e7c6;padding:4px 10px;border-radius:6px;font-size:.85rem;pointer-events:none;z-index:3}
+.side{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:68vh;overflow:auto}.side h2{font-size:1.4rem}.side h3{font-size:1.05rem;margin-top:1em}.side ul{padding-left:18px}
+.cr{font-size:.95rem;margin-bottom:8px}.chip{padding:4px 12px;font-size:.85rem}.chip.on{background:#e0b052;color:#14182c;border-color:#e0b052}
+select{max-width:100%}.bar .sw{max-width:100%}
+@media(max-width:900px){.mapw{grid-template-columns:1fr}.mp{height:55vh}.side{max-height:none}}
+</style>
+</head>
+<body>
+<header id="hd0"><a class="brand" href="#/">Bharat History Explorer</a>
+<nav><a href="#/map">Map</a><a href="#/home">Home</a><a href="#/browse">Explore</a><a href="#/state/Rajasthan">Rajasthan</a><a href="#/states">States</a><a href="#/timeline">Timeline</a><a href="#/quiz">Quiz</a><a href="#/saved">Saved</a></nav>
+<div class="sw"><input id="q" type="search" placeholder="Search places, kings, battles…" autocomplete="off" aria-label="Search"><div id="dd" class="dd"></div></div>
+<button id="th" aria-label="Switch light or dark mode">Theme</button><button id="mb" aria-label="Open menu">Menu</button></header>
+<main id="app"></main>
+<footer><div>
+<section><h3>About</h3>Bharat History Explorer is a free, offline reference to India’s past. It runs entirely in your browser and stores bookmarks only on your device.</section>
+<section><h3>Sources</h3>Entries are short summaries based on standard references: Archaeological Survey of India, UNESCO World Heritage Centre, the Cambridge History of India, and published inscriptions such as the Ashokan edicts. Verify against primary sources before citing.</section>
+<section><h3>Disclaimer</h3>Dates marked “c.” are approximate. Where evidence is legendary or debated, entries say so. This is an educational summary, not a scholarly work.</section>
+<section><h3>Contact</h3>Corrections are welcome through the issues page of the project’s GitHub repository.</section>
+</div></footer>
+<script>
+// Entry: [id, type, name, period, state, years, sortYear, summary, caution]
+const D=[
+['indus','D','Indus Valley Civilization','ancient','','c.3300–1300 BCE (mature phase c.2600–1900 BCE)',-3300,'Bronze Age urban culture across the Indus basin and beyond, known for planned cities, standardised weights, drainage and seals bearing a script that remains undeciphered.','The meaning of the script and the nature of its political organisation are still debated.'],
+['maurya','D','Maurya Empire','ancient','Bihar','c.322–185 BCE',-322,'First empire to unify most of the subcontinent, ruled from Pataliputra. Founded by Chandragupta Maurya and brought to its height under Ashoka.',''],
+['gupta','D','Gupta Empire','ancient','Bihar','c.320–550 CE',320,'Northern Indian empire whose period saw major work in mathematics, astronomy, Sanskrit literature and temple building. Often called a classical age.',''],
+['chola','D','Chola Empire','medieval','Tamil Nadu','c.850–1279 CE',850,'Tamil dynasty that dominated southern India and projected naval power across the Bay of Bengal under Rajaraja I and Rajendra I. Known for bronze sculpture and temple architecture.',''],
+['sultanate','D','Delhi Sultanate','medieval','Delhi','1206–1526',1206,'Succession of five dynasties (Mamluk, Khalji, Tughlaq, Sayyid, Lodi) ruling from Delhi. Ended when Babur defeated Ibrahim Lodi at Panipat.',''],
+['vijay','D','Vijayanagara Empire','medieval','Karnataka','1336–1646',1336,'South Indian empire founded by Harihara and Bukka, with its capital at Hampi. Defeated by a Deccan sultanate alliance at Talikota in 1565.',''],
+['mughal','D','Mughal Empire','medieval','Delhi','1526–1857',1526,'Dynasty founded by Babur that ruled much of the subcontinent. Its power declined after Aurangzeb (d. 1707) and ended formally after the Revolt of 1857.',''],
+['maratha','D','Maratha Empire','medieval','Maharashtra','1674–1818',1674,'Confederacy founded by Shivaji, which expanded across central and northern India in the 18th century before the Anglo-Maratha Wars.',''],
+['mewar','D','Mewar (Sisodia dynasty)','medieval','Rajasthan','c.8th century–1947',734,'Rajput kingdom with capitals at Chittorgarh and later Udaipur. Its rulers included Rana Kumbha, Rana Sanga and Maharana Pratap.','Early genealogies, including the claimed founder Bappa Rawal, rest on later bardic tradition.'],
+['bhimbetka','P','Bhimbetka Rock Shelters','prehistoric','Madhya Pradesh','Paleolithic to medieval',-10000,'Over 700 shelters with rock paintings of hunting, dance and animals. Habitation goes back to the Paleolithic; most paintings are attributed to the Mesolithic and later. UNESCO site since 2003.','Dating of individual paintings is approximate.'],
+['dholavira','P','Dholavira','ancient','Gujarat','c.3rd–2nd millennium BCE',-2600,'Harappan city on Khadir island in Kutch, notable for large stone-built walls, monumental gateways and an elaborate system of water reservoirs. UNESCO site since 2021.',''],
+['kalibangan','P','Kalibangan','ancient','Rajasthan','c.3rd millennium BCE',-2600,'Harappan site on the dry Ghaggar-Hakra bed, famous for a ploughed field with criss-cross furrows and a set of fire altars.','Interpretation of the altars as ritual structures is debated.'],
+['sanchi','P','Sanchi Stupa','ancient','Madhya Pradesh','From 3rd century BCE',-250,'Buddhist monument begun in the Ashokan period and enlarged under the Shungas and Satavahanas, with four carved gateways. UNESCO site since 1989.',''],
+['nalanda','P','Nalanda Mahavihara','ancient','Bihar','5th–12th century CE',427,'Monastic university that drew students from across Asia, described by the Chinese pilgrims Xuanzang and Yijing. Declined after attacks in the late 12th century. UNESCO site since 2016.',''],
+['ajanta','P','Ajanta Caves','ancient','Maharashtra','2nd century BCE–c.5th century CE',-200,'Rock-cut Buddhist caves with some of the finest surviving ancient Indian murals. UNESCO site since 1983.',''],
+['ellora','P','Ellora Caves','medieval','Maharashtra','6th–10th century CE',600,'Buddhist, Hindu and Jain rock-cut temples side by side. The Kailasa temple was carved under the Rashtrakuta king Krishna I.',''],
+['hampi','P','Hampi','medieval','Karnataka','1336–1565 (capital)',1336,'Ruins of the Vijayanagara capital, with the Virupaksha Temple, Vittala Temple and royal enclosures. Sacked after the Battle of Talikota in 1565. UNESCO site.',''],
+['brihad','P','Brihadeeswara Temple, Thanjavur','medieval','Tamil Nadu','Consecrated c.1010 CE',1010,'Shiva temple built by Rajaraja Chola I, with a vimana about 66 metres tall. Part of the UNESCO Great Living Chola Temples.',''],
+['konark','P','Konark Sun Temple','medieval','Odisha','13th century (c.1250)',1250,'Temple conceived as a chariot of the sun god, attributed to the Eastern Ganga king Narasimhadeva I. UNESCO site since 1984.',''],
+['khajuraho','P','Khajuraho Temples','medieval','Madhya Pradesh','c.950–1050 CE',950,'Group of Chandela-era temples noted for finely carved sculpture. UNESCO site since 1986.',''],
+['qutub','P','Qutub Minar','medieval','Delhi','Begun 1199',1199,'72.5 metre minaret begun by Qutb ud-Din Aibak and completed by Iltutmish and later rulers. Part of the Qutb complex, a UNESCO site.',''],
+['redfort','P','Red Fort','medieval','Delhi','1638–1648',1638,'Mughal palace-fort built by Shah Jahan for his new capital Shahjahanabad. Since 1947 the site of the Prime Minister’s Independence Day address.',''],
+['taj','P','Taj Mahal','medieval','Uttar Pradesh','c.1631–1653',1632,'Marble mausoleum at Agra built by Shah Jahan for Mumtaz Mahal. UNESCO site since 1983.',''],
+['fatehpur','P','Fatehpur Sikri','medieval','Uttar Pradesh','1571–1585',1571,'Akbar’s planned capital, abandoned within about fifteen years. It holds the Buland Darwaza and Jama Masjid. UNESCO site.',''],
+['amer','P','Amer Fort, Jaipur','medieval','Rajasthan','Begun 1592',1592,'Kachwaha hill fort-palace begun by Raja Man Singh I and expanded by Jai Singh I. Part of the UNESCO Hill Forts of Rajasthan.',''],
+['chittor','P','Chittorgarh Fort','medieval','Rajasthan','Fort from c.7th century; sieges 1303, 1535, 1568',700,'Mewar’s great hill fort with the Vijay Stambh and Kirti Stambh. Besieged by Alauddin Khalji (1303), Bahadur Shah of Gujarat (1535) and Akbar (1568).','The story of Rani Padmini comes from Malik Muhammad Jayasi’s poem Padmavat (1540), written over two centuries after 1303. Historians treat it as legend, not established history. The jauhars of 1535 and 1568 are better documented.'],
+['kumbh','P','Kumbhalgarh Fort','medieval','Rajasthan','c.1443–1458',1443,'Mewar fortress built under Rana Kumbha, with a long perimeter wall. A UNESCO Hill Fort of Rajasthan.',''],
+['mehran','P','Mehrangarh Fort, Jodhpur','medieval','Rajasthan','Founded 1459',1459,'Rathore fort on a sandstone cliff, founded by Rao Jodha when he moved the Marwar capital from Mandore.',''],
+['jaisal','P','Jaisalmer Fort','medieval','Rajasthan','Founded 1156',1156,'Living sandstone fort founded by Rawal Jaisal of the Bhati Rajputs, on old caravan routes. A UNESCO Hill Fort of Rajasthan.',''],
+['jantar','P','Jantar Mantar, Jaipur','medieval','Rajasthan','1728–1734',1728,'Astronomical observatory built by Sawai Jai Singh II, with the Samrat Yantra sundial. UNESCO site since 2010.',''],
+['chand','P','Chand Baori, Abhaneri','medieval','Rajasthan','c.8th–9th century',800,'Deep stepwell with about 3,500 steps in geometric patterns, usually dated to the 8th–9th century and associated with Raja Chanda.',''],
+['golden','P','Golden Temple, Amritsar','medieval','Punjab','Completed c.1604',1604,'Harmandir Sahib, the central shrine of Sikhism. Guru Arjan installed the Adi Granth here in 1604.',''],
+['cellular','P','Cellular Jail, Port Blair','modern','Andaman and Nicobar Islands','Built 1896–1906',1896,'Colonial prison where many freedom fighters were held, including V. D. Savarkar. Now a national memorial.',''],
+['sabar','P','Sabarmati Ashram','modern','Gujarat','Founded 1917',1917,'Gandhi’s base for about 13 years. The Salt March to Dandi began from here on 12 March 1930.',''],
+['hydaspes','B','Battle of the Hydaspes','ancient','Pakistan (historic Punjab)','326 BCE',-326,'Alexander of Macedon defeated the king Porus on the Jhelum river but allowed him to keep his kingdom. Alexander’s army refused to march further east soon after.','Known mainly from Greek accounts such as Arrian.'],
+['kalinga','B','Kalinga War','ancient','Odisha','c.261 BCE',-261,'Ashoka’s conquest of Kalinga. His Rock Edict XIII expresses remorse over the suffering and records figures of about 150,000 deported and 100,000 killed.','The casualty figures come from Ashoka’s own edict and may be rhetorical.'],
+['tarain2','B','Second Battle of Tarain','medieval','Haryana','1192',1192,'Muhammad of Ghor defeated Prithviraj Chauhan near Tarain a year after losing there in 1191. It opened the way to Ghurid rule in northern India.',''],
+['panipat1','B','First Battle of Panipat','medieval','Haryana','21 April 1526',1526,'Babur defeated Ibrahim Lodi using field artillery and mobile cavalry, founding the Mughal Empire.',''],
+['khanwa','B','Battle of Khanwa','medieval','Rajasthan','16 March 1527',1527,'Babur defeated a Rajput coalition led by Rana Sanga of Mewar near Bharatpur, confirming Mughal control of northern India.',''],
+['haldighati','B','Battle of Haldighati','medieval','Rajasthan','18 June 1576',1576,'Mughal forces under Man Singh I fought Maharana Pratap of Mewar in a narrow pass. Pratap withdrew from the field and continued resistance for years in the hills.','Popular memory and historians differ on who “won”. Mughal forces held the field, but did not end Pratap’s resistance.'],
+['panipat3','B','Third Battle of Panipat','medieval','Haryana','14 January 1761',1761,'Ahmad Shah Durrani’s Afghan forces defeated the Maratha army under Sadashivrao Bhau, with very heavy Maratha losses.',''],
+['plassey','B','Battle of Plassey','modern','West Bengal','23 June 1757',1757,'Robert Clive’s East India Company force defeated Siraj ud-Daulah, the Nawab of Bengal, helped by Mir Jafar’s defection. It began Company political control over Bengal.',''],
+['buxar','B','Battle of Buxar','modern','Bihar','22 October 1764',1764,'Company forces under Hector Munro defeated Mir Qasim, Shuja-ud-Daula and Shah Alam II. The Treaty of Allahabad (1765) gave the Company the diwani of Bengal, Bihar and Orissa.',''],
+['revolt','B','Revolt of 1857','modern','Uttar Pradesh','1857–1858',1857,'Large uprising against Company rule that began with sepoys at Meerut on 10 May 1857, then spread to Delhi, Kanpur, Lucknow, Jhansi and elsewhere. Crown rule replaced Company rule in 1858.',''],
+['saragarhi','B','Battle of Saragarhi','modern','Pakistan (Khyber Pakhtunkhwa)','12 September 1897',1897,'Twenty-one soldiers of the 36th Sikhs held a signal post on the Samana Ridge against thousands of Afridi and Orakzai tribesmen. All defenders died.',''],
+['longewala','B','Battle of Longewala','modern','Rajasthan','4–5 December 1971',1971,'A small Indian infantry company under Major Kuldip Singh Chandpuri held Longewala post against a Pakistani armoured column until the Indian Air Force arrived at dawn.',''],
+['ashoka','K','Ashoka','ancient','Bihar','r. c.268–232 BCE',-268,'Mauryan emperor who, after the Kalinga War, promoted dhamma through edicts carved on rocks and pillars across the empire and supported Buddhism.',''],
+['chandragupta','K','Chandragupta Maurya','ancient','Bihar','r. c.321–297 BCE',-321,'Founder of the Maurya Empire who overthrew the Nandas. He later made a treaty with Seleucus I.','Tradition names Chanakya as his adviser; the date and authorship of the Arthashastra are debated.'],
+['samudra','K','Samudragupta','ancient','Bihar','r. c.335–375 CE',335,'Gupta ruler whose conquests are listed in the Allahabad Pillar inscription composed by Harishena.',''],
+['rajaraja','K','Rajaraja Chola I','medieval','Tamil Nadu','r. 985–1014',985,'Chola emperor who expanded into Sri Lanka and the Maldives and built the Brihadeeswara Temple at Thanjavur.',''],
+['krishna','K','Krishnadevaraya','medieval','Karnataka','r. 1509–1529',1509,'Greatest ruler of Vijayanagara, a patron of Telugu, Kannada and Sanskrit literature. The Telugu poem Amuktamalyada is attributed to him.',''],
+['akbar','K','Akbar','medieval','Uttar Pradesh','r. 1556–1605',1556,'Mughal emperor who expanded the empire, built a centralised revenue system with Todar Mal and held discussions among religious scholars.',''],
+['shivaji','K','Chhatrapati Shivaji Maharaj','medieval','Maharashtra','1630–1680',1630,'Founder of the Maratha state, crowned at Raigad on 6 June 1674. Known for forts, guerrilla tactics and a navy.',''],
+['pratap','K','Maharana Pratap','medieval','Rajasthan','1540–1597',1540,'Sisodia ruler of Mewar who refused to submit to Akbar, fought at Haldighati (1576), and recovered much of Mewar before his death.',''],
+['sanga','K','Rana Sanga','medieval','Rajasthan','r. 1509–1528',1509,'Mewar ruler who built a wide Rajput alliance and fought Lodi and Gujarat forces. He was defeated by Babur at Khanwa in 1527.',''],
+['prithviraj','K','Prithviraj Chauhan','medieval','Rajasthan','c.1166–1192',1166,'Chahamana king of Ajmer and Delhi who defeated Muhammad of Ghor at Tarain in 1191 and lost to him in 1192.','The Prithviraj Raso is a later poem and not reliable for details of his life.'],
+['jaising','K','Sawai Jai Singh II','medieval','Rajasthan','1688–1743',1688,'Kachwaha ruler of Amber who founded Jaipur in 1727 and built five observatories (Jantar Mantars), including at Delhi and Jaipur.',''],
+['lakshmibai','K','Rani Lakshmibai of Jhansi','modern','Uttar Pradesh','c.1828–1858',1828,'Queen of Jhansi who rebelled in 1857 after the British refused to recognise her adopted heir. She died fighting near Gwalior on 18 June 1858.',''],
+['gandhi','K','Mahatma Gandhi','modern','Gujarat','1869–1948',1869,'Leader of the Indian freedom movement who led the Champaran Satyagraha (1917), Non-Cooperation, the Salt March (1930) and Quit India (1942).',''],
+['bhagat','K','Bhagat Singh','modern','Punjab','1907–1931',1907,'Revolutionary of the Hindustan Socialist Republican Association, executed at Lahore on 23 March 1931.',''],
+['ambedkar','K','Dr. B. R. Ambedkar','modern','Maharashtra','1891–1956',1891,'Jurist and social reformer who chaired the Constituent Assembly’s Drafting Committee and campaigned against caste discrimination.',''],
+['patel','K','Sardar Vallabhbhai Patel','modern','Gujarat','1875–1950',1875,'Freedom movement leader and first Deputy Prime Minister who oversaw the integration of princely states after 1947.',''],
+['hawa','P','Hawa Mahal, Jaipur','medieval','Rajasthan','1799',1799,'Pink sandstone façade with 953 small windows (jharokhas), built under Sawai Pratap Singh so that royal women could watch street life unseen.',''],
+['jaigarh','P','Jaigarh Fort, Jaipur','medieval','Rajasthan','c.1726',1726,'Fort on the ridge above Amer, built under Sawai Jai Singh II as a defensive and arsenal complex. It holds the Jaivana cannon, among the largest cannons on wheels.',''],
+['albert','P','Albert Hall Museum, Jaipur','modern','Rajasthan','Opened 1887',1887,'Indo-Saracenic museum designed by Samuel Swinton Jacob, holding the state’s arts, crafts and archaeological collections.',''],
+['udcp','P','City Palace, Udaipur','medieval','Rajasthan','Begun c.1553',1553,'Palace complex begun by Maharana Udai Singh II after he founded Udaipur, and extended by later Mewar rulers over about four centuries.',''],
+['jagdish','P','Jagdish Temple, Udaipur','medieval','Rajasthan','1651',1651,'Vishnu temple built in 1651 under Maharana Jagat Singh I in the Maru-Gurjara (Indo-Aryan) style.',''],
+['jaswant','P','Jaswant Thada, Jodhpur','modern','Rajasthan','1899',1899,'White marble cenotaph built in memory of Maharaja Jaswant Singh II of Marwar.',''],
+['patwon','P','Patwon Ki Haveli, Jaisalmer','modern','Rajasthan','c.1805–1860',1805,'Cluster of five havelis built by the Patwa merchant family, with carved sandstone balconies that reflect caravan-trade wealth.',''],
+['ajmer','P','Ajmer Sharif Dargah','medieval','Rajasthan','13th century onward',1236,'Shrine of the Sufi saint Khwaja Moinuddin Chishti (died 1236), visited by Mughal emperors including Akbar and by pilgrims of many faiths.',''],
+['tarag','P','Taragarh Fort, Ajmer','medieval','Rajasthan','Medieval',1100,'Hill fort above Ajmer, contested over the centuries by regional rulers, the Mughals and later the Marathas.',''],
+['bundi','P','Taragarh Fort and Garh Palace, Bundi','medieval','Rajasthan','Fort founded c.1354',1354,'Hada Chauhan fort and palace on a hillside, known for the wall paintings of the Chitrashala.',''],
+['junagarh','P','Junagarh Fort, Bikaner','medieval','Rajasthan','Begun 1589',1589,'Fort and palace complex built under Raja Rai Singh of Bikaner on flat ground, unusual among Rajasthan’s hill forts.',''],
+['lohagarh','P','Lohagarh Fort, Bharatpur','medieval','Rajasthan','18th century',1732,'Fort of the Jat rulers of Bharatpur, reputed to have resisted British sieges under Lord Lake in 1805.',''],
+['bhangarh','P','Bhangarh Fort','medieval','Rajasthan','Early 17th century',1613,'Ruined fortified town in the Aravalli hills, traditionally dated to the early 17th century under the Kachwahas of Amber.','Stories of a curse or ghosts are folklore with no historical basis.'],
+['kiradu','P','Kiradu Temples','medieval','Rajasthan','c.11th–12th century',1100,'Group of Hindu temples in Barmer district with carved stonework in the Maru-Gurjara style. The Someshwara temple is the best preserved.',''],
+['ranthambore','P','Ranthambore Fort','medieval','Rajasthan','Sieges 1301 and 1569',1301,'Chahamana fort besieged by Alauddin Khalji in 1301, when Hammir Dev fell, and taken by Akbar in 1569. A UNESCO Hill Fort of Rajasthan.',''],
+['gwalior','P','Gwalior Fort','medieval','Madhya Pradesh','Man Mandir c.1500',1486,'Hill fort whose Man Mandir palace was built under the Tomar ruler Man Singh (r. 1486–1516). It later passed to the Mughals and the Marathas.',''],
+['mandu','P','Mandu','medieval','Madhya Pradesh','15th century',1405,'Hilltop capital of the Malwa Sultanate, with the Jahaz Mahal and the marble tomb of Hoshang Shah.',''],
+['sarnath','P','Sarnath','ancient','Uttar Pradesh','Ashokan period onward',-250,'Place of the Buddha’s first sermon. The Ashokan lion capital found here became India’s national emblem. The Dhamek Stupa still stands.',''],
+['bodhgaya','P','Mahabodhi Temple, Bodh Gaya','ancient','Bihar','Present temple c.5th–6th century CE',500,'Site of the Buddha’s enlightenment, with associations going back to Ashoka. The present temple is generally dated to about the 5th–6th century CE. UNESCO site since 2002.',''],
+['mahabali','P','Mahabalipuram','medieval','Tamil Nadu','7th–8th century',650,'Pallava port town with rock-cut rathas, relief carvings and the Shore Temple. UNESCO site since 1984.',''],
+['meenakshi','P','Meenakshi Amman Temple, Madurai','medieval','Tamil Nadu','Present form 16th–17th century',1600,'Ancient temple site whose present gopurams and halls were largely built under the Madurai Nayaks.',''],
+['charminar','P','Charminar','medieval','Telangana','1591',1591,'Monument built by Muhammad Quli Qutb Shah around the time he founded Hyderabad.',''],
+['golconda','P','Golconda Fort','medieval','Telangana','Qutb Shahi period; fell 1687',1518,'Fort that served as the Qutb Shahi capital until about 1590. Aurangzeb’s army took it in 1687 after a long siege.',''],
+['golgumbaz','P','Gol Gumbaz, Bijapur','medieval','Karnataka','c.1656',1656,'Mausoleum of Mohammed Adil Shah of the Adil Shahi dynasty, topped by one of the largest domes in the world.',''],
+['pattadakal','P','Pattadakal','medieval','Karnataka','7th–8th century',700,'Chalukya royal temple complex that blends northern and southern temple styles. UNESCO site since 1987.',''],
+['jallian','P','Jallianwala Bagh, Amritsar','modern','Punjab','13 April 1919',1919,'Troops under Brigadier-General Dyer fired on an unarmed crowd. The official toll was 379 dead; Indian estimates are higher.',''],
+['victoria','P','Victoria Memorial, Kolkata','modern','West Bengal','1906–1921',1906,'Marble memorial to Queen Victoria, now a museum of Kolkata and British India.',''],
+['raigad','P','Raigad Fort','medieval','Maharashtra','Capital from 1674',1674,'Hill fort where Shivaji was crowned Chhatrapati on 6 June 1674 and which served as his capital.',''],
+['sriranga','P','Srirangapatna','modern','Karnataka','4 May 1799',1799,'Capital of Hyder Ali and Tipu Sultan. Tipu died defending it when the British stormed it in the Fourth Anglo-Mysore War.',''],
+['jhansi','P','Jhansi Fort','modern','Uttar Pradesh','Siege of 1858',1858,'Seat of Rani Lakshmibai, besieged by British forces under Hugh Rose in March–April 1858.',''],
+['residency','P','Lucknow Residency','modern','Uttar Pradesh','1857',1857,'British compound besieged by rebels from June to November 1857. The ruins are preserved as a memorial.',''],
+['sivasagar','P','Rang Ghar, Sivasagar','medieval','Assam','c.1744',1744,'Pavilion built under the Ahom king Pramatta Singha for royal sports, in the former Ahom capital region. The Ahom kingdom lasted from about 1228 to 1826.',''],
+['ranikivav','P','Rani Ki Vav, Patan','medieval','Gujarat','11th century',1050,'Elaborately carved stepwell traditionally linked to Queen Udayamati, widow of Bhima I. UNESCO site since 2014.',''],
+['lothal','P','Lothal','ancient','Gujarat','c.2400 BCE',-2400,'Harappan town with a large brick basin often described as a dockyard.','Whether the basin was a dock or a water tank is debated.'],
+['dandi','P','Dandi','modern','Gujarat','5 April 1930',1930,'Where Gandhi’s Salt March ended; he picked up salt on the shore on 6 April 1930.',''],
+['humayun','P','Humayun’s Tomb','medieval','Delhi','1565–1572',1565,'Garden-tomb commissioned by Humayun’s widow Hamida Banu Begum, an important precursor of Mughal tomb design. UNESCO site since 1993.',''],
+['warangal','P','Warangal Fort','medieval','Telangana','13th century',1200,'Capital of the Kakatiya dynasty, ruled in the 13th century by figures such as Rani Rudrama Devi.',''],
+['indep','E','Independence of India','modern','Delhi','15 August 1947',1947,'India became independent from British rule and was partitioned into India and Pakistan, causing one of the largest migrations in history.',''],
+['const','E','Constitution of India comes into force','modern','Delhi','26 January 1950',1950,'The Constitution, adopted on 26 November 1949, took effect and India became a republic. Republic Day marks this date.','']
+];
+const E=D.map(a=>({id:a[0],t:a[1],n:a[2],p:a[3],s:a[4],y:a[5],k:a[6],m:a[7],x:a[8]}));
+const byId=Object.fromEntries(E.map(e=>[e.id,e]));
+const T={P:'Place',K:'Person',B:'Battle',D:'Dynasty',E:'Event'},PL={prehistoric:'Prehistoric',ancient:'Ancient',medieval:'Medieval',modern:'Modern'};
+const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+const UTS=['Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+// Quiz: [question, correct, wrong, wrong, wrong, explanation, difficulty]
+const QZ=[
+['Who built the Taj Mahal?','Shah Jahan','Akbar','Aurangzeb','Jahangir','Shah Jahan built it at Agra for Mumtaz Mahal, c.1631–1653.','easy'],
+['Which Mauryan emperor turned toward dhamma after the Kalinga War?','Ashoka','Bindusara','Chandragupta Maurya','Brihadratha','Ashoka’s Rock Edict XIII records his remorse over Kalinga.','easy'],
+['In which year was the First Battle of Panipat fought?','1526','1556','1761','1192','Babur defeated Ibrahim Lodi on 21 April 1526.','easy'],
+['Which city did Sawai Jai Singh II found in 1727?','Jaipur','Jodhpur','Udaipur','Bikaner','Jaipur was planned as the new Kachwaha capital, replacing Amer.','easy'],
+['Where did Gandhi’s 1930 Salt March end?','Dandi','Champaran','Bardoli','Porbandar','He reached Dandi on 5 April 1930 and made salt on 6 April.','easy'],
+['Which fort was the Mewar capital until Akbar’s siege of 1568?','Chittorgarh','Kumbhalgarh','Mehrangarh','Ranthambore','After 1568 the Sisodias later founded Udaipur.','easy'],
+['Which Chola ruler built the Brihadeeswara Temple at Thanjavur?','Rajaraja I','Rajendra I','Kulottunga I','Aditya I','Rajaraja I had it consecrated around 1010 CE.','easy'],
+['Who chaired the Drafting Committee of the Constituent Assembly?','B. R. Ambedkar','Jawaharlal Nehru','Rajendra Prasad','Sardar Patel','Ambedkar chaired the Drafting Committee from 1947.','easy'],
+['In which year was the Battle of Plassey fought?','1757','1764','1857','1707','Clive defeated Siraj ud-Daulah on 23 June 1757.','medium'],
+['What did the Company obtain through the Treaty of Allahabad (1765)?','The diwani of Bengal, Bihar and Orissa','Control of Delhi','The port of Surat','The Carnatic','The treaty followed Buxar and gave the Company revenue rights.','medium'],
+['Who defeated Rana Sanga at Khanwa in 1527?','Babur','Humayun','Sher Shah','Ibrahim Lodi','Babur’s artillery and cavalry won near Bharatpur.','medium'],
+['Kalibangan, known for a ploughed field of the Harappan age, is in which state?','Rajasthan','Gujarat','Haryana','Punjab','It lies on the dry Ghaggar-Hakra bed in Hanumangarh district.','medium'],
+['Which Vijayanagara ruler is credited with the Telugu poem Amuktamalyada?','Krishnadevaraya','Harihara I','Devaraya II','Achyuta Raya','Tradition and the text itself credit Krishnadevaraya.','medium'],
+['Where did the Revolt of 1857 begin?','Meerut','Delhi','Kanpur','Jhansi','Sepoys rose at Meerut on 10 May 1857.','medium'],
+['Who composed the Allahabad Pillar inscription for Samudragupta?','Harishena','Kalidasa','Vishakhadatta','Aryabhata','Harishena was a court poet and official of Samudragupta.','medium'],
+['Which Indus site has the structure called the Great Bath?','Mohenjo-daro','Harappa','Lothal','Dholavira','The Great Bath is on the citadel mound at Mohenjo-daro.','medium'],
+['In which year was Jantar Mantar, Jaipur, inscribed as a UNESCO World Heritage Site?','2010','1983','2001','2019','It was inscribed in 2010.','hard'],
+['Who commanded the Maratha army at the Third Battle of Panipat?','Sadashivrao Bhau','Mahadji Scindia','Baji Rao I','Nana Phadnavis','Sadashivrao Bhau led the Marathas against Ahmad Shah Durrani in 1761.','hard'],
+['Which Rashtrakuta king commissioned the Kailasa temple at Ellora?','Krishna I','Dantidurga','Amoghavarsha','Govinda III','Krishna I is traditionally credited with it, 8th century CE.','hard'],
+['Which ruler began building the Qutub Minar in 1199?','Qutb ud-Din Aibak','Iltutmish','Alauddin Khalji','Firoz Shah Tughlaq','Aibak began it, Iltutmish completed the main stages.','hard'],
+['Who commanded the Indian company at Longewala in 1971?','Kuldip Singh Chandpuri','Sam Manekshaw','Hanut Singh','Tapishwar Narain Raina','Major Chandpuri led the 23rd Punjab company at the post.','hard'],
+['Who led the Mughal force at Haldighati in 1576?','Man Singh I','Todar Mal','Bairam Khan','Raja Birbal','Man Singh I of Amber commanded the Mughal army.','hard']
+];
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const ls={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=ls.g('bhe_saved',[]),read=ls.g('bhe_read',[]),recent=ls.g('bhe_recent',[]);
+let F={q:'',t:'',p:'',s:''},Q=null;
+const app=$('#app');
+function find(q){q=q.trim().toLowerCase();if(!q)return[];return E.map(e=>{const n=e.n.toLowerCase();return{e,c:n.startsWith(q)?3:n.includes(q)?2:(e.m+' '+e.s+' '+e.y).toLowerCase().includes(q)?1:0}}).filter(x=>x.c).sort((a,b)=>b.c-a.c).map(x=>x.e)}
+function tog(kind,id,btn){const a=kind=='s'?saved:read,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);ls.s(kind=='s'?'bhe_saved':'bhe_read',a);const on=a.includes(id);btn.classList.toggle('on',on);btn.textContent=kind=='s'?(on?'Saved':'Save'):(on?'Marked as read':'Mark as read');if(!on&&location.hash=='#/saved')route()}
+const card=e=>`<div class="card"><button class="sv ${saved.includes(e.id)?'on':''}" onclick="tog('s','${e.id}',this)">${saved.includes(e.id)?'Saved':'Save'}</button><span class="gl ${e.p}">${e.n.replace(/^(The |Battle of |First |Second |Third )/,'')[0]}</span><h3><a href="#/e/${e.id}">${e.n}</a></h3><small>${T[e.t]}${e.s?', '+e.s:''}</small><em>${e.y}</em></div>`;
+const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="lead">Nothing matches these filters. Clear one of them to see more.</p>';
+function attach(inp,dd){inp.addEventListener('input',()=>{const r=find(inp.value).slice(0,6);dd.innerHTML=r.map(e=>`<a href="#/e/${e.id}">${e.n}<small>${T[e.t]}</small></a>`).join('')||(inp.value.trim()?'<i>No match. Try a place, ruler or battle.</i>':'');dd.style.display=inp.value.trim()?'block':'none'});
+inp.addEventListener('keydown',ev=>{if(ev.key=='Enter'&&inp.value.trim()){F={q:inp.value,t:'',p:'',s:''};dd.style.display='none';if(location.hash=='#/browse')route();else location.hash='#/browse'}});dd.addEventListener('click',()=>{dd.style.display='none';inp.value=''})}
+const sel=(id,label,opts,v)=>`<select id="${id}" aria-label="${label}"><option value="">${label}</option>${opts.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+// ---------- pages ----------
+function home(){
+const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),f=E[day%E.length];
+const rec=recent.map(i=>byId[i]).filter(Boolean).slice(0,4);
+app.innerHTML=`<div class="hero"><h1>Discover the incredible history of Bharat</h1><p>${E.length} entries on dynasties, monuments, battles, rulers and freedom fighters, with a closer look at Rajasthan. Works offline.</p><div class="sw"><input id="hq" type="search" placeholder="Search places, kings, battles, monuments…" autocomplete="off" aria-label="Search history"><div id="hd" class="dd"></div></div><a class="btn" href="#/map">Explore on the map</a></div>
+<div class="w"><div class="fact"><h2>Today’s historical fact</h2><p><b>${f.n}</b> (${f.y}). ${f.m} <a href="#/e/${f.id}">Read more</a></p></div></div>
+<div class="w" style="padding-top:0"><h2>Explore by period</h2><div class="grid">${Object.keys(PL).map(p=>`<a class="card" href="#/browse" onclick="F={q:'',t:'',p:'${p}',s:''}"><span class="gl ${p}">${PL[p][0]}</span><h3>${PL[p]} India</h3><small>${E.filter(e=>e.p==p).length} entries</small></a>`).join('')}</div></div>
+<div class="w" style="padding-top:0"><h2>Featured discoveries</h2>${grid(['taj','chittor','hampi','konark','amer','bhimbetka'].map(i=>byId[i]))}<p><a class="btn o" href="#/state/Rajasthan">Open the Rajasthan section</a></p></div>
+<div class="w" style="padding-top:0"><h2>Timeline preview</h2><div class="tl">${['dholavira','ashoka','brihad','panipat1','plassey','indep'].map(i=>byId[i]).map(tlItem).join('')}</div><a class="btn o" href="#/timeline">Open the full timeline</a></div>
+${rec.length?`<div class="w" style="padding-top:0"><h2>Recently viewed</h2>${grid(rec)}</div>`:''}`;
+attach($('#hq'),$('#hd'))}
+const tlItem=e=>`<a href="#/e/${e.id}"><span>${e.y}</span><b>${e.n}</b><small class="meta">${T[e.t]}. ${e.m.slice(0,110)}${e.m.length>110?'…':''}</small></a>`;
+function browse(){
+app.innerHTML=`<section class="w"><h1>Explore</h1><div class="bar"><input id="bq" value="${F.q.replace(/"/g,'&quot;')}" placeholder="Filter by name or keyword" aria-label="Filter">${sel('bt','All types',Object.entries(T),F.t)}${sel('bp','All periods',Object.entries(PL),F.p)}${sel('bs','All states',[...STATES,...UTS].map(s=>[s,s]),F.s)}</div><div id="res"></div></section>`;
+const upd=()=>{F.q=$('#bq').value;F.t=$('#bt').value;F.p=$('#bp').value;F.s=$('#bs').value;let l=F.q.trim()?find(F.q):[...E].sort((a,b)=>a.n.localeCompare(b.n));l=l.filter(e=>(!F.t||e.t==F.t)&&(!F.p||e.p==F.p)&&(!F.s||e.s==F.s));$('#res').innerHTML=`<p class="meta">${l.length} result${l.length==1?'':'s'}${F.q.trim()?'':', sorted A to Z'}</p>`+grid(l)};
+['bq','bt','bp','bs'].forEach(i=>$('#'+i).addEventListener('input',upd));upd()}
+function detail(id){
+const e=byId[id];if(!e)return nf();
+recent=[id,...recent.filter(x=>x!=id)].slice(0,8);ls.s('bhe_recent',recent);
+const rel=E.filter(o=>o.id!=id&&((e.s&&o.s==e.s)||(o.p==e.p&&o.t==e.t))).sort((a,b)=>(b.s==e.s)-(a.s==e.s)).slice(0,4);
+app.innerHTML=`<section class="w">${dcr(e)}<h1 style="margin-top:14px;font-size:2.4rem">${e.n}</h1><p class="meta">${T[e.t]}, ${PL[e.p]} period${e.s?', <a href="#/state/'+encodeURIComponent(e.s)+'">'+e.s+'</a>':''}. ${e.y}.</p>
+<p style="font-size:1.12rem;max-width:44em;font-family:var(--hf)">${e.m}</p>${e.x?`<div class="note"><b>History and legend.</b> ${e.x}</div>`:''}
+<div class="chips" style="margin:18px 0"><button class="btn ${saved.includes(id)?'on':''}" onclick="tog('s','${id}',this)">${saved.includes(id)?'Saved':'Save'}</button><button class="btn o" onclick="tog('r','${id}',this)">${read.includes(id)?'Marked as read':'Mark as read'}</button>${MP[id]?`<a class="btn o" href="#/map" onclick="focusE('${id}')">Show on map</a>`:''}</div>
+${MP[id]?`<h2>Nearby historical places</h2>${nearHtml(id)}<p class="meta">Straight-line distances between mapped coordinates.</p>`:''}${rel.length?`<h2>Related entries</h2>${grid(rel)}`:''}</section>`;
+$('.btn.o').onclick=function(){tog('r',id,this)};scrollTo(0,0)}
+function states(){app.innerHTML=`<section class="w"><h1>Explore by state</h1><p class="lead">All 28 states and 8 union territories. The number shows how many entries are currently in this app. States with zero have no entries yet.</p><h2>States</h2><div class="st">${STATES.map(stl).join('')}</div><h2 style="margin-top:28px">Union territories</h2><div class="st">${UTS.map(stl).join('')}</div></section>`}
+const stl=s=>`<a href="#/state/${encodeURIComponent(s)}">${s}<b>${E.filter(e=>e.s==s).length}</b></a>`;
+function state(s){const l=E.filter(e=>e.s==s).sort((a,b)=>a.k-b.k);if(![...STATES,...UTS].includes(s))return nf();
+app.innerHTML=`<section class="w"><a href="#/states">All states</a><h1 style="margin-top:14px">${s}</h1><p><a class="btn o" href="#/map" onclick="pick('${s}')">View on the map</a></p>${l.length?`<p class="lead">${l.length} entries in chronological order. This is a selection, not a full history of the state.</p><div class="tl">${l.map(tlItem).join('')}</div>`:'<p class="lead">No entries for this state yet. This app does not show filler pages, so it stays empty until real content is added.</p>'}</section>`}
+function timeline(){const l=[...E].sort((a,b)=>a.k-b.k);app.innerHTML=`<section class="w"><h1>Timeline</h1><p class="lead">Select any entry for details and related places or people.</p><div class="tl">${l.map(tlItem).join('')}</div></section>`}
+function saves(){const s=saved.map(i=>byId[i]).filter(Boolean),r=read.map(i=>byId[i]).filter(Boolean),c=recent.map(i=>byId[i]).filter(Boolean);
+app.innerHTML=`<section class="w"><h1>Your collection</h1><h2>Reading list (${s.length})</h2>${s.length?grid(s):'<p class="lead">Use Save on any entry to build your reading list.</p>'}<h2 style="margin-top:28px">Completed topics (${r.length})</h2>${r.length?grid(r):'<p class="lead">Mark entries as read to track your progress.</p>'}<h2 style="margin-top:28px">Recently viewed</h2>${c.length?grid(c):'<p class="lead">Entries you open will appear here.</p>'}</section>`}
+function nf(){app.innerHTML='<section class="w"><h1>Page not found</h1><p class="lead">That page does not exist. Try <a href="#/browse">Explore</a> or the search box.</p></section>'}
+// ---------- quiz ----------
+function quiz(){const b=ls.g('bhe_quiz',{});app.innerHTML=`<section class="w"><h1>Quiz centre</h1><p class="lead">${QZ.length} questions on ancient, medieval, modern and Rajasthan history. Questions and answers are shuffled each time. Your best scores are saved on this device.</p><div class="chips">${['all','easy','medium','hard'].map(d=>`<button class="btn" onclick="qs('${d}')">${d[0].toUpperCase()+d.slice(1)}${b[d]!=null?' (best '+b[d]+')':''}</button>`).join('')}</div></section>`}
+function qs(d){const sh=a=>[...a].sort(()=>Math.random()-.5);Q={d,l:sh(QZ.filter(q=>d=='all'||q[6]==d)).map(q=>({q:q[0],o:sh([q[1],q[2],q[3],q[4]]),a:q[1],x:q[5]})),i:0,s:0,ans:false};qq()}
+function qq(){if(Q.i>=Q.l.length){const b=ls.g('bhe_quiz',{});if(b[Q.d]==null||Q.s>b[Q.d])b[Q.d]=Q.s;ls.s('bhe_quiz',b);app.innerHTML=`<section class="w"><h1>Quiz complete</h1><p class="lead">You scored ${Q.s} out of ${Q.l.length} (${Q.d} level). Best: ${b[Q.d]}.</p><button class="btn" onclick="qs('${Q.d}')">Restart quiz</button> <a class="btn o" href="#/quiz">Choose another level</a></section>`;return}
+const c=Q.l[Q.i];Q.ans=false;app.innerHTML=`<section class="w" style="max-width:720px"><p class="meta">Question ${Q.i+1} of ${Q.l.length}. Score ${Q.s}.</p><h2>${c.q}</h2>${c.o.map((o,j)=>`<button class="opt" onclick="qa(${j})">${o}</button>`).join('')}<div id="fb"></div></section>`}
+function qa(j){if(Q.ans)return;Q.ans=true;const c=Q.l[Q.i],ok=c.o[j]==c.a;if(ok)Q.s++;document.querySelectorAll('.opt').forEach((b,k)=>{if(c.o[k]==c.a)b.classList.add('ok');else if(k==j)b.classList.add('bad')});$('#fb').innerHTML=`<div class="note"><b>${ok?'Correct.':'Not quite. The answer is '+c.a+'.'}</b> ${c.x}</div><button class="btn" onclick="Q.i++;qq()">${Q.i+1>=Q.l.length?'See score':'Next question'}</button>`}
+// ---------- map ----------
+// id: [lat, lon, categories, period]
+const MP={bhimbetka:[22.94,77.61,'cave,arch,unesco','pre'],dholavira:[23.89,70.21,'civ,arch,unesco','ind'],kalibangan:[29.47,74.13,'civ,arch','ind'],lothal:[22.52,72.25,'civ,arch','ind'],sanchi:[23.48,77.74,'arch,unesco','mau'],sarnath:[25.38,83.02,'arch,temple','mau'],nalanda:[25.14,85.44,'univ,arch,unesco','gup'],bodhgaya:[24.70,84.99,'temple,unesco','gup'],ajanta:[20.55,75.70,'cave,unesco','anc'],ellora:[20.03,75.18,'cave,temple,unesco','early'],hampi:[15.34,76.46,'city,temple,arch,unesco','reg'],brihad:[10.78,79.13,'temple,unesco','early'],konark:[19.89,86.09,'temple,unesco','early'],khajuraho:[24.85,79.92,'temple,unesco','early'],mahabali:[12.62,80.19,'temple,arch,unesco','early'],pattadakal:[15.95,75.82,'temple,unesco','early'],kiradu:[25.76,71.19,'temple','early'],chand:[27.00,76.60,'arch','early'],ranikivav:[23.86,72.10,'arch,unesco','early'],warangal:[17.95,79.60,'fort,city','early'],
+qutub:[28.52,77.19,'mosque,arch,unesco','sul'],ajmer:[26.45,74.63,'tomb,mosque','sul'],ranthambore:[26.02,76.46,'fort,battle,unesco','sul'],tarain2:[29.79,76.91,'battle','sul'],
+redfort:[28.66,77.24,'fort,palace,unesco','mug'],taj:[27.17,78.04,'tomb,unesco','mug'],fatehpur:[27.09,77.67,'city,palace,mosque,unesco','mug'],amer:[26.99,75.85,'fort,palace,unesco','mug'],jaigarh:[26.99,75.84,'fort','mug'],jantar:[26.92,75.82,'arch,unesco','mug'],golden:[31.62,74.88,'temple','mug'],humayun:[28.59,77.25,'tomb,unesco','mug'],bhangarh:[27.10,76.29,'fort','mug'],panipat1:[29.39,76.97,'battle','mug'],haldighati:[24.88,73.68,'battle','mug'],
+chittor:[24.89,74.65,'fort,battle,unesco','reg'],kumbh:[25.15,73.58,'fort,unesco','reg'],mehran:[26.30,73.02,'fort,palace','reg'],jaisal:[26.91,70.91,'fort,city,unesco','reg'],hawa:[26.92,75.83,'palace','reg'],udcp:[24.576,73.684,'palace','reg'],jagdish:[24.580,73.684,'temple','reg'],tarag:[26.45,74.61,'fort','reg'],bundi:[25.44,75.65,'fort,palace','reg'],junagarh:[28.02,73.32,'fort,palace','reg'],lohagarh:[27.22,77.49,'fort,battle','reg'],gwalior:[26.23,78.17,'fort,palace','reg'],mandu:[22.36,75.40,'city,palace,tomb','reg'],meenakshi:[9.92,78.12,'temple,city','reg'],charminar:[17.36,78.47,'mosque,city','reg'],golconda:[17.38,78.40,'fort,battle','reg'],golgumbaz:[16.83,75.74,'tomb','reg'],sivasagar:[26.98,94.64,'palace,city','reg'],
+raigad:[18.23,73.44,'fort','mar'],panipat3:[29.39,76.97,'battle','mar'],
+cellular:[11.67,92.74,'free','brit'],albert:[26.91,75.82,'museum','brit'],jaswant:[26.30,73.03,'tomb','brit'],patwon:[26.92,70.91,'palace','brit'],plassey:[23.80,88.25,'battle','brit'],buxar:[25.57,83.98,'battle','brit'],victoria:[22.54,88.34,'museum','brit'],sriranga:[12.42,76.68,'fort,battle','brit'],
+sabar:[23.06,72.58,'free','free'],jallian:[31.62,74.88,'free','free'],jhansi:[25.46,78.58,'fort,battle,free','free'],residency:[26.86,80.94,'battle,free','free'],dandi:[20.88,72.81,'free','free'],
+longewala:[27.52,70.15,'battle','post']};
+const CATS={civ:'Ancient civilizations',arch:'Archaeological sites',fort:'Forts',palace:'Palaces',temple:'Temples',mosque:'Mosques',tomb:'Tombs',museum:'Museums',battle:'Battle locations',city:'Historical cities',unesco:'UNESCO World Heritage Sites',free:'Freedom movement',univ:'Ancient universities',cave:'Caves and rock shelters'};
+const PERS={pre:'Prehistoric India',ind:'Indus Valley Civilization',anc:'Ancient India',mau:'Mauryan Period',gup:'Gupta Period',early:'Early Medieval India',sul:'Delhi Sultanate',mug:'Mughal Period',reg:'Regional Kingdoms',mar:'Maratha Period',brit:'British India',free:'Freedom Movement',post:'Post-Independence India'};
+const K=20,C0=Math.cos(22*Math.PI/180),LON0=67,LAT0=38,W=(98.5-LON0)*C0*K,H=(LAT0-6)*K;
+const px=lo=>(lo-LON0)*C0*K,py=la=>(LAT0-la)*K;
+const km=(a,b)=>{const r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+function nearList(id){const a=MP[id];if(!a)return[];return Object.keys(MP).filter(i=>i!=id).map(i=>[i,km(a,MP[i])]).filter(x=>x[1]<400).sort((x,y)=>x[1]-y[1]).slice(0,4)}
+function nearHtml(id,f){const l=nearList(id);if(!l.length)return '<p class="meta">No other mapped place within 400 km yet.</p>';return '<ul>'+l.map(([i,d])=>`<li><a href="#/e/${i}" ${f?`onclick="return focusE('${i}')"`:''}>${byId[i].n}</a> <span class="meta" style="display:inline">about ${Math.round(d)} km away</span></li>`).join('')+'</ul>'}
+const dcr=e=>`<nav class="cr"><a href="#/map" onclick="pick('')">India</a>${[...STATES,...UTS].includes(e.s)?` › <a href="#/map" onclick="pick('${e.s}')">${e.s}</a>`:''} › <b>${e.n}</b></nav>`;
+let M=Object.assign({v:'map',s:'',c:[],p:'all',f:''},ls.g('bhe_map',{}));M.f='';
+const store=()=>ls.s('bhe_map',M);
+let GP=ls.g('bhe_geo',[]),VB=[0,0,W,H],svg,anim,G={},cur='';
+const onMap=()=>!!$('#mbody');
+const vis=id=>{const m=MP[id];return(!M.c.length||m[2].split(',').some(c=>M.c.includes(c)))&&(M.p=='all'||m[3]==M.p)};
+function mapPage(){
+app.innerHTML=`<section class="w" style="max-width:1300px"><nav class="cr" id="cr"></nav><h1>Map of Indian history</h1>
+<div class="bar"><div class="chips"><button class="btn ${M.v=='map'?'':'o'}" onclick="setV('map')">Map view</button><button class="btn ${M.v=='list'?'':'o'}" onclick="setV('list')">List view</button></div>${sel('msel','All India',[...STATES,...UTS].map(s=>[s,s]),M.s)}${sel('mpd','All periods',Object.entries(PERS),M.p=='all'?'':M.p)}<div class="sw"><input id="mq" type="search" placeholder="Search a place or state…" autocomplete="off" aria-label="Search the map"><div id="md" class="dd"></div></div></div>
+<div class="chips" id="cc" style="margin-bottom:16px">${Object.entries(CATS).map(([k,v])=>`<button class="btn o chip ${M.c.includes(k)?'on':''}" onclick="tc('${k}',this)">${v}</button>`).join('')}</div><div id="mbody"></div></section>`;
+$('#msel').onchange=e=>pick(e.target.value);$('#mpd').onchange=e=>{M.p=e.target.value||'all';store();refresh()};
+const mq=$('#mq'),md=$('#md');mq.oninput=()=>{const q=mq.value.trim().toLowerCase();if(!q){md.style.display='none';return}const r=[...[...STATES,...UTS].filter(s=>s.toLowerCase().includes(q)).map(s=>[s,'State',`pick('${s}')`]),...find(q).filter(e=>MP[e.id]).slice(0,6).map(e=>[e.n,e.s,`focusE('${e.id}')`])].slice(0,7);md.innerHTML=r.length?r.map(x=>`<a href="#/map" onclick="${x[2]};return false">${x[0]}<small>${x[1]}</small></a>`).join(''):'<i>No mapped place or state matches.</i>';md.style.display='block'};
+md.onclick=()=>{md.style.display='none';mq.value=''};body()}
+function setV(v){M.v=v;store();document.querySelectorAll('.bar .chips .btn').forEach((b,i)=>b.classList.toggle('o',(i==0)!=(v=='map')));body()}
+function tc(k,b){const i=M.c.indexOf(k);i<0?M.c.push(k):M.c.splice(i,1);b.classList.toggle('on');store();refresh()}
+function refresh(){if(M.v=='map'){draw();if(cur&&!vis(cur)){cur='';mcr()}if(!cur)statePanel();mark()}else listBody()}
+function body(){
+if(M.v=='list'){listBody();return}
+$('#mbody').innerHTML=`<div class="mapw"><div class="mp" id="mp"><svg id="msvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of India with historical places"></svg><div class="mc"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset map view">Reset</button></div><div id="tip" class="tip"></div></div><aside id="sd" class="side"></aside></div><p class="meta" id="gn"></p>`;
+svg=$('#msvg');wire();gnote();if(M.f)applyFocus();else selState(false)}
+function listBody(){cur='';mcr();const l=Object.keys(MP).filter(vis).map(i=>byId[i]).filter(e=>!M.s||e.s==M.s).sort((a,b)=>a.k-b.k);$('#mbody').innerHTML=`<p class="meta">${l.length} mapped places${M.s?' in '+M.s:' across India'}. State, category and period filters apply here too.</p>`+grid(l)}
+function gnote(){$('#gn').innerHTML=GP.length?'State boundaries come from the file you loaded. Click a state to explore it.':'State boundaries are not bundled in this file, so the map shows a latitude and longitude grid with markers at their true positions. Choose a state from the menu to zoom to it. To make every state clickable, load a GeoJSON file of India’s states: <input type="file" id="gf" accept=".json,.geojson">';if(!GP.length)$('#gf').onchange=e=>loadGeo(e.target.files[0])}
+const AL={orissa:'Odisha',uttaranchal:'Uttarakhand',telengana:'Telangana','nct of delhi':'Delhi','national capital territory of delhi':'Delhi','andaman and nicobar':'Andaman and Nicobar Islands','dadra and nagar haveli':UTS[2],'daman and diu':UTS[2],pondicherry:'Puducherry'};
+const nm=s=>{const k=String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();return AL[k]||[...STATES,...UTS].find(x=>x.toLowerCase()==k)||''};
+const polys=g=>g.type=='Polygon'?[g.coordinates]:g.type=='MultiPolygon'?g.coordinates:[];
+function loadGeo(f){if(!f)return;f.text().then(t=>{let j;try{j=JSON.parse(t)}catch(e){j=null}const fs=j&&j.features;if(!fs||!fs.length){$('#gn').textContent='That file is not a GeoJSON FeatureCollection. TopoJSON is not supported.';return}
+GP=fs.map(ft=>{const p=ft.properties||{},n=nm(p.ST_NM||p.st_nm||p.NAME_1||p.State_Name||p.STATE||p.name||p.NAME||'');let b=[1e9,1e9,-1e9,-1e9],d='';polys(ft.geometry||{}).forEach(pl=>pl.forEach((r,i)=>{d+='M'+r.map(q=>px(q[0]).toFixed(1)+' '+py(q[1]).toFixed(1)).join('L')+'Z';if(!i)r.forEach(q=>{const x=px(q[0]),y=py(q[1]);b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]})}));return{n,d,b}}).filter(g=>g.d);
+ls.s('bhe_geo',GP);gnote();selState(false)})}
+function draw(){let h='';for(let la=10;la<=35;la+=5){const y=py(la);h+=`<line class="gr" x1="0" x2="${W}" y1="${y}" y2="${y}"/><text class="gt" x="3" y="${y-2}">${la}°N</text>`}
+for(let lo=70;lo<=95;lo+=5){const x=px(lo);h+=`<line class="gr" y1="0" y2="${H}" x1="${x}" x2="${x}"/><text class="gt" x="${x+2}" y="${H-3}">${lo}°E</text>`}
+h+=GP.map(g=>`<path class="stp ${g.n?'':'dead'} ${g.n&&g.n==M.s?'sel':''}" d="${g.d}" ${g.n?`data-st="${g.n}"`:''}/>`).join('');
+G={};Object.keys(MP).filter(vis).forEach(i=>{const k=MP[i][0].toFixed(2)+','+MP[i][1].toFixed(2);(G[k]=G[k]||[]).push(i)});
+h+=Object.entries(G).map(([k,l])=>{const m=MP[l[0]],dim=M.s&&!l.some(i=>byId[i].s==M.s);return`<g class="mk ${dim?'dim':''}" data-k="${k}"><circle cx="${px(m[1])}" cy="${py(m[0])}" r="6"/>${l.length>1?`<text class="mn" x="${px(m[1])}" y="${py(m[0])}">${l.length}</text>`:''}</g>`}).join('');
+svg.innerHTML=h;updR()}
+function updR(){const s=VB[2]/(svg.clientWidth||1);svg.querySelectorAll('.mk circle').forEach(c=>c.setAttribute('r',(c.parentNode.classList.contains('sel')?9:6)*s));svg.querySelectorAll('.gt').forEach(t=>t.setAttribute('font-size',10*s));svg.querySelectorAll('.mn').forEach(t=>t.setAttribute('font-size',9*s))}
+function mark(){svg.querySelectorAll('.mk').forEach(g=>g.classList.toggle('sel',!!cur&&G[g.dataset.k].includes(cur)));updR()}
+function setVB(v){VB=v;svg.setAttribute('viewBox',v.join(' '));updR()}
+function go(t){cancelAnimationFrame(anim);const f=[...VB],s=performance.now(),st=n=>{const k=Math.min(1,(n-s)/450),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setVB(f.map((v,i)=>v+(t[i]-v)*e));if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+function fit(b,pad){let w=Math.max((b[2]-b[0])*pad,60),h=Math.max((b[3]-b[1])*pad,60);const r=svg.clientWidth/(svg.clientHeight||1)||1;if(w/h<r)w=h*r;else h=w/r;const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;return[cx-w/2,cy-h/2,w,h]}
+function zoomAt(f,cx,cy){const[x,y,w,h]=VB;if(w*f>W*1.3||w*f<12)return;setVB([cx-(cx-x)*f,cy-(cy-y)*f,w*f,h*f])}
+function zoomBy(f){const[x,y,w,h]=VB;if(w*f>W*1.3||w*f<12)return;go([x+w/2-w*f/2,y+h/2-h*f/2,w*f,h*f])}
+function wire(){let moved=false;
+svg.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;let lx=e.clientX,ly=e.clientY;const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)>4)moved=true;if(moved){const r=svg.getBoundingClientRect();cancelAnimationFrame(anim);setVB([VB[0]-(ev.clientX-lx)*VB[2]/r.width,VB[1]-(ev.clientY-ly)*VB[3]/r.height,VB[2],VB[3]])}lx=ev.clientX;ly=ev.clientY},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+svg.addEventListener('click',e=>{if(moved)return;const m=e.target.closest('.mk'),s=e.target.closest('[data-st]');if(m)clickMk(m.dataset.k);else if(s)pick(s.dataset.st)});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?.85:1.18,VB[0]+(e.clientX-r.left)/r.width*VB[2],VB[1]+(e.clientY-r.top)/r.height*VB[3])},{passive:false});
+svg.addEventListener('pointermove',e=>{const m=e.target.closest('.mk'),s=e.target.closest('[data-st]'),t=$('#tip'),x=m?G[m.dataset.k].map(i=>byId[i].n).join(', '):s?s.dataset.st:'';t.style.display=x?'block':'none';if(x){const r=$('#mp').getBoundingClientRect();t.textContent=x;t.style.left=e.clientX-r.left+12+'px';t.style.top=e.clientY-r.top+12+'px'}});
+svg.addEventListener('pointerleave',()=>$('#tip').style.display='none');
+$('#zi').onclick=()=>zoomBy(.6);$('#zo').onclick=()=>zoomBy(1.6);$('#zr').onclick=()=>pick('')}
+const sdh=h=>{$('#sd').innerHTML=h};
+function mcr(){const c=$('#cr');if(c)c.innerHTML=`<a href="#/map" onclick="pick('');return false">India</a>${M.s?` › <a href="#/map" onclick="pick('${M.s}');return false">${M.s}</a>`:''}${cur?` › <b>${byId[cur].n}</b>`:''}`}
+function pick(s){M.s=s;cur='';store();if(!onMap())return;$('#msel').value=s;M.v=='map'?selState(true):(listBody())}
+function selState(a){cur='';mcr();draw();statePanel();let b=null;if(M.s){const gs=GP.filter(x=>x.n==M.s);if(gs.length)b=[Math.min(...gs.map(g=>g.b[0])),Math.min(...gs.map(g=>g.b[1])),Math.max(...gs.map(g=>g.b[2])),Math.max(...gs.map(g=>g.b[3]))];else{const ids=Object.keys(MP).filter(i=>byId[i].s==M.s);if(ids.length)b=[Math.min(...ids.map(i=>px(MP[i][1]))),Math.min(...ids.map(i=>py(MP[i][0]))),Math.max(...ids.map(i=>px(MP[i][1]))),Math.max(...ids.map(i=>py(MP[i][0])))]}}
+const t=fit(b||[0,0,W,H],b?1.35:1);a?go(t):setVB(t)}
+function statePanel(){if(!M.s){sdh(`<h2>Choose a state</h2><p>Pick a state from the menu${GP.length?' or click it on the map':''}, or click any marker. Markers sit at their real coordinates; click one to open its details here.</p><p class="meta">${Object.keys(MP).filter(vis).length} of ${Object.keys(MP).length} mapped places match the current filters.</p>`);return}
+const l=E.filter(e=>e.s==M.s).sort((a,b)=>a.k-b.k),g={D:'Dynasties and kingdoms',K:'Kings, queens and leaders',B:'Battles',P:'Places and monuments',E:'Events'};
+sdh(`<h2>${M.s}</h2>`+(l.length?Object.keys(g).map(t=>{const x=l.filter(e=>e.t==t);return x.length?`<h3>${g[t]}</h3><ul>${x.map(e=>`<li><a href="#/e/${e.id}" ${MP[e.id]?`onclick="return focusE('${e.id}')"`:''}>${e.n}</a></li>`).join('')}</ul>`:''}).join(''):`<p>No entries for ${M.s} yet.</p>`)+`<p><a class="btn o" href="#/state/${encodeURIComponent(M.s)}">Open the full state page</a></p>`)}
+function clickMk(k){const l=G[k];if(l.length==1)return showPlace(l[0]);sdh(`<h2>${l.length} places here</h2><p class="meta">These sit within about a kilometre of each other. Zoom in or pick one.</p><ul>${l.map(i=>`<li><a href="#/map" onclick="return focusE('${i}')">${byId[i].n}</a></li>`).join('')}</ul>`)}
+function showPlace(id){cur=id;const e=byId[id],m=MP[id];mcr();sdh(`<h2>${e.n}</h2><p class="meta">${T[e.t]}, ${e.s}. ${e.y}. ${PERS[m[3]]}.</p><p>${e.m}</p>${e.x?`<div class="note"><b>History and legend.</b> ${e.x}</div>`:''}<p class="meta">${m[2].split(',').map(c=>CATS[c]).join(', ')}. ${m[0].toFixed(2)}°N, ${m[1].toFixed(2)}°E.</p><p><a class="btn" href="#/e/${id}">Open full page</a> <button class="btn o" onclick="tog('s','${id}',this)">${saved.includes(id)?'Saved':'Save'}</button></p><h3>Explore related places</h3>${nearHtml(id,true)}<p><a href="#/map" onclick="pick('${e.s}');return false">Back to ${e.s}</a></p>`);mark()}
+function focusE(id){M.f=id;store();if(onMap()){applyFocus();return false}return true}
+function applyFocus(){const id=M.f,e=byId[id];if(!e||!MP[id]){M.f='';return}
+if(!$('#msvg')||M.v!='map'){M.v='map';store();return mapPage()}
+if(!vis(id)){M.c=[];M.p='all';store();return mapPage()}
+M.f='';M.s=e.s;store();$('#msel').value=M.s;cur='';draw();statePanel();const m=MP[id],x=px(m[1]),y=py(m[0]);go(fit([x-18,y-18,x+18,y+18],1));showPlace(id)}
+// ---------- router ----------
+function route(){const p=location.hash.replace(/^#\/?/,'').split('/'),a=decodeURIComponent(p[1]||'');
+document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')=='#/'+(p[0]||'map')||(p[0]=='state'&&a=='Rajasthan'&&x.textContent=='Rajasthan')));
+$('#hd0').classList.remove('open');
+({'':mapPage,map:mapPage,home,browse,e:()=>detail(a),states,state:()=>state(a),timeline,saved:saves,quiz}[p[0]]||nf)();if(p[0]!='e')scrollTo(0,0)}
+addEventListener('hashchange',route);
+attach($('#q'),$('#dd'));
+document.addEventListener('click',e=>{if(!e.target.closest('.sw'))document.querySelectorAll('.dd').forEach(d=>d.style.display='none')});
+$('#mb').onclick=()=>$('#hd0').classList.toggle('open');
+const th=ls.g('bhe_theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.t=th;
+$('#th').onclick=()=>{const n=document.documentElement.dataset.t=='dark'?'light':'dark';document.documentElement.dataset.t=n;ls.s('bhe_theme',n)};
+route();
+</script>
+</body>
+</html>
